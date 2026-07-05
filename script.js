@@ -1,6 +1,4 @@
-/* ═══════════════════════════════════════════════════
-   CatOS 2.0 — script.js
-═══════════════════════════════════════════════════ */
+
 
 /* ── STORAGE HELPERS ─────────────────────────── */
 const LS = {
@@ -296,7 +294,7 @@ const WP3_VARIANTS = [
 function loadWallpaper(){
   // wp1 ("Purple Dream") is always the default until the user picks something else.
   const saved = LS.get('catos-wallpaper', null);
-  applyWallpaper(saved || 'wp3.jpg');
+  applyWallpaper(saved || 'wp2.jpg');
 }
 function applyWallpaper(src){
   const desk = document.getElementById('desktop');
