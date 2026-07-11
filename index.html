@@ -1,3 +1,11 @@
+<!--
+  MeowOS 2.0 — index.html
+  You opened View Source on a fake cat operating system.
+  There is no ancient wisdom here, just divs, templates,
+  and a worrying number of emojis used as icons. Enjoy
+  your stay, please don't judge the inline <style> tag
+  too harshly, it was a simpler time.
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>MeowOS 2.0</title>
@@ -89,6 +98,8 @@
 </head>
 <body>
 
+<!-- the part where we make you wait a couple seconds so the app feels 'important' -->
+<!-- the part where we make you wait a couple seconds so the app feels 'important' -->
 <!-- ═══════════════════ WELCOME SCREEN ═══════════════════ -->
 <div id="welcome-screen">
   <div class="welcome-bg-blur"></div>
@@ -108,6 +119,8 @@
   </div>
 </div>
 
+<!-- the main event. everything lives in here. enter at your own risk -->
+<!-- the main event. everything lives in here. enter at your own risk -->
 <!-- ═══════════════════ DESKTOP ═══════════════════ -->
 <div id="desktop" class="hidden">
 
@@ -294,6 +307,8 @@
   <audio id="snd-purr"  src="purr.mp3"  preload="auto" loop></audio>
 </div>
 
+<!-- polite interrogation for people reviewing this thing -->
+<!-- polite interrogation for people reviewing this thing -->
 <!-- ═══════════════════ SHIPWRIGHT ONBOARDING ═══════════════════ -->
 <div id="sw-overlay" class="hidden sw-overlay">
   <button class="sw-skip-btn" onclick="swSkip()">✕ Skip</button>
@@ -337,6 +352,7 @@
   </div>
 </div>
 
+<!-- a spotlight that follows you around like a stage-fright nightmare, but friendly -->
 <!-- TOUR SPOTLIGHT -->
 <div id="tour-overlay" class="hidden">
   <div id="tour-spot" class="tour-spot"></div>
@@ -354,6 +370,7 @@
   </div>
 </div>
 
+<!-- for people who like ticking boxes more than following a tour. respect the process -->
 <!-- MANUAL CHECKLIST (floating, non-blocking) -->
 <div id="checklist-panel" class="hidden clay-card cl-panel">
   <div class="cl-panel-hdr">
@@ -375,6 +392,7 @@
 
 <!-- ═══════════════ APP TEMPLATES ═══════════════ -->
 
+<!-- the good stuff. protect this template at all costs -->
 <!-- MEMES -->
 <template id="tpl-memes">
 <div class="app-inner">
@@ -394,6 +412,7 @@
 </div>
 </template>
 
+<!-- a browser held together with hope and cat:// links -->
 <!-- BROWSER -->
 <template id="tpl-browser">
 <div class="app-inner browser-wrap">
@@ -423,6 +442,7 @@
 </div>
 </template>
 
+<!-- for jotting down thoughts you will absolutely never reread -->
 <!-- NOTEPAD -->
 <template id="tpl-notepad">
 <div class="app-inner notepad-wrap">
@@ -445,6 +465,7 @@
 </div>
 </template>
 
+<!-- lo-fi beats to pretend-code to -->
 <!-- MUSIC -->
 <template id="tpl-music">
 <div class="app-inner music-wrap">
@@ -481,6 +502,7 @@
 </div>
 </template>
 
+<!-- digital finger painting, minus the finger, minus the paint -->
 <!-- PAINT -->
 <template id="tpl-paint">
 <div class="app-inner paint-wrap">
@@ -503,6 +525,7 @@
 </div>
 </template>
 
+<!-- look ma, I'm a hacker (I am not a hacker) -->
 <!-- TERMINAL -->
 <template id="tpl-terminal">
 <div class="app-inner terminal-wrap">
@@ -515,6 +538,7 @@
 </div>
 </template>
 
+<!-- a filesystem with zero actual files. very zen -->
 <!-- FILES -->
 <template id="tpl-files">
 <div class="app-inner files-wrap">
@@ -538,6 +562,7 @@
 </div>
 </template>
 
+<!-- does math better than I do, which is a low bar -->
 <!-- CALCULATOR -->
 <template id="tpl-calculator">
 <div class="app-inner calc-wrap">
@@ -570,6 +595,7 @@
 </div>
 </template>
 
+<!-- catch the yarn. a triple-A gaming experience, obviously -->
 <!-- GAME -->
 <template id="tpl-game">
 <div class="app-inner game-wrap">
@@ -584,6 +610,7 @@
 </div>
 </template>
 
+<!-- toggles and sliders for tweaking things you'll never touch again -->
 <!-- SETTINGS -->
 <template id="tpl-settings">
 <div class="app-inner settings-wrap">
@@ -597,6 +624,7 @@
 </div>
 </template>
 
+<!-- tells you the date, in case you lost track of time in here (understandable) -->
 <!-- CALENDAR -->
 <template id="tpl-calendar">
 <div class="app-inner cal-wrap">
@@ -616,6 +644,7 @@
 </div>
 </template>
 
+<!-- texting with cats. the friendships are fake, the vibes are real -->
 <!-- CHAT -->
 <template id="tpl-chat">
 <div class="app-inner chat-wrap">
@@ -658,6 +687,7 @@
 </div>
 </template>
 
+<!-- doom-scrolling, but make it feline -->
 <!-- PAWGRAM REELS -->
 <template id="tpl-reels">
 <div class="app-inner ig-wrap">
@@ -689,6 +719,7 @@
 </div>
 </template>
 
+<!-- things to ignore, now conveniently in one place -->
 <!-- NOTIFICATIONS -->
 <template id="tpl-notifications">
 <div class="app-inner notif-wrap">
@@ -700,6 +731,7 @@
 </div>
 </template>
 
+<!-- the human who built all this nonsense. say hi -->
 <!-- ABOUT ME -->
 <template id="tpl-aboutme">
 <div class="app-inner aboutme-wrap">
@@ -720,8 +752,23 @@
     <div class="aboutme-section">
       <div class="aboutme-section-title">👤 About Me</div>
       <div class="aboutme-bio">
-        Meow! I built MeowOS — a cat-themed desktop OS running in your browser, just for fun.
-        I love coding, cats, and making weird little things on the internet. 🐾
+        Meow! I'm Ajmal — a student, self-taught developer, and full-time cat person. MeowOS is my
+        playground project: a whole cat-themed desktop OS that runs right in your browser, complete
+        with its own dock, apps, wallpapers, and way too many puns. 🐾
+      </div>
+      <div class="aboutme-bio">
+        I like building things that don't really need to exist but are fun to make anyway — this OS,
+        its little apps, and the tiny animations in between. When I'm not coding, I'm probably being
+        supervised by a cat who thinks the keyboard is theirs.
+      </div>
+    </div>
+    <div class="aboutme-section">
+      <div class="aboutme-section-title">🤖 AI Use Declaration</div>
+      <div class="aboutme-bio aboutme-ai-box">
+        In the spirit of transparency: parts of MeowOS — including some code, copy, and design polish —
+        were built with the help of AI tools. I used AI as a coding assistant to speed up development,
+        debug tricky bits, and brainstorm ideas, but the concept, direction, and final decisions are
+        all mine. Think of it as a very patient (and very fast) pair-programmer, not the one driving. 🐱💻
       </div>
     </div>
     <div class="aboutme-section">

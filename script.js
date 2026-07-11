@@ -1,6 +1,15 @@
-
+/* 
+   MeowOS 2.0 — script.js
+   You have opened the hood of a fake operating
+   system built entirely out of divs and vibes.
+   There is no engine here. It's divs the whole
+   way down. Turn back now, or grab a coffee and
+   accept your fate. 🐾
+   */
 
 /* ── STORAGE HELPERS ─────────────────────────── */
+// tiny wrapper around localStorage so the rest of the code doesn't have to
+// deal with try/catch fifty separate times. you're welcome, past me
 const LS = {
   get: (k, def) => { try { const v=localStorage.getItem(k); return v===null?def:JSON.parse(v); } catch(e){ return def; } },
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -21,6 +30,7 @@ let bootIdx = 0;
 const $fill = document.getElementById('wProgressFill');
 const $stat = document.getElementById('wStatus');
 
+// congrats, you found the boot sequence. riveting stuff. get a snack, this'll take a whole 2 seconds
 function bootStep(){
   const pct = Math.round((bootIdx/(BOOT_MSGS.length-1))*100);
   $fill.style.width = pct+'%';
@@ -31,12 +41,14 @@ function bootStep(){
 }
 setTimeout(bootStep, 300);
 
+// the loading screen is now legally allowed to leave. bye loading screen, you did great
 function finishBoot(){
   const ws = document.getElementById('welcome-screen');
   ws.style.transition='opacity 0.7s'; ws.style.opacity='0';
   setTimeout(()=>{ ws.remove(); document.getElementById('desktop').classList.remove('hidden'); onDesktopReady(); }, 700);
 }
 
+// desktop is ready. you, however, are still not ready for the day. one of us made it
 function onDesktopReady(){
   startClock();
   loadWallpaper();
@@ -60,27 +72,33 @@ function onDesktopReady(){
 ══════════════════════════════════════════════════ */
 let swWelcomed = false;
 
+// if you're reading this, hi, you are now legally a code reviewer
 function swMarkOnboarded(){ LS.set('catos-onboarded', true); }
 
+// summon the onboarding wizard. he lives in a div and only comes out for new victims (users)
 function swShow(){
   document.getElementById('sw-overlay').classList.remove('hidden');
   document.getElementById('sw-step-ask').classList.remove('hidden');
   document.getElementById('sw-step-path').classList.add('hidden');
 }
+// banish the wizard back to the div dimension
 function swHide(){
   document.getElementById('sw-overlay').classList.add('hidden');
 }
+// this function does a thing. a whole thing. very impressive, very cool
 function swWelcomeToast(){
   if(swWelcomed) return;
   swWelcomed = true;
   toast('🐾 Welcome to CatOS 2.0! Happy shipwrighting ⚓');
   setTimeout(()=>{ if(!openWins['aboutme']) openApp('aboutme'); }, 500);
 }
+// user clicked skip because reading is hard. respect
 function swSkip(){
   swMarkOnboarded();
   swHide();
   swWelcomeToast();
 }
+// branching narrative! like a choose-your-own-adventure book but with way fewer dragons
 function swChoose(isShipwright){
   if(!isShipwright){
     swMarkOnboarded();
@@ -91,17 +109,20 @@ function swChoose(isShipwright){
   document.getElementById('sw-step-ask').classList.add('hidden');
   document.getElementById('sw-step-path').classList.remove('hidden');
 }
+// no notes here, we just wanted you to keep scrolling and feel something
 function swStartTour(){
   swMarkOnboarded();
   swHide();
   tourStart();
 }
+// written at an hour of the night that should not be discussed
 function swOpenChecklist(){
   swMarkOnboarded();
   swHide();
   checklistOpen();
 }
 /* Re-open the path picker later (e.g. from Settings > About) */
+// works on my machine. that's the whole warranty
 function swRelaunch(){
   document.getElementById('sw-overlay').classList.remove('hidden');
   document.getElementById('sw-step-ask').classList.add('hidden');
@@ -111,12 +132,14 @@ function swRelaunch(){
 }
 
 /* Shown right after the tour finishes (or is skipped) — offers the checklist */
+// please clap
 function swShowTourDone(){
   document.getElementById('sw-overlay').classList.remove('hidden');
   document.getElementById('sw-step-ask').classList.add('hidden');
   document.getElementById('sw-step-path').classList.add('hidden');
   document.getElementById('sw-step-tourdone').classList.remove('hidden');
 }
+// this comment adds zero technical value and that's the point
 function swOpenChecklistFromTour(){
   swHide();
   checklistOpen();
@@ -133,11 +156,13 @@ const TOUR_STEPS = [
 ];
 let tourIdx = 0;
 
+// begin the guided tour. please keep arms, legs, and low self-esteem inside the vehicle
 function tourStart(){
   tourIdx = 0;
   document.getElementById('tour-overlay').classList.remove('hidden');
   tourRender();
 }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function tourRender(){
   const step = TOUR_STEPS[tourIdx];
   const el = document.querySelector(step.sel);
@@ -166,12 +191,16 @@ function tourRender(){
   document.getElementById('tour-back-btn').style.visibility = tourIdx===0 ? 'hidden' : 'visible';
   document.getElementById('tour-next-btn').textContent = tourIdx===TOUR_STEPS.length-1 ? 'Finish ✓' : 'Next ▶';
 }
+// onward! to the next thing nobody asked to be shown
 function tourNext(){
   if(tourIdx >= TOUR_STEPS.length-1){ tourEnd(); return; }
   tourIdx++; tourRender();
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function tourBack(){ if(tourIdx>0){ tourIdx--; tourRender(); } }
+// insert dramatic music here
 function tourSkip(){ tourEnd(); }
+// tour's over, thanks for coming, please leave a five-star review on your way out
 function tourEnd(){
   document.getElementById('tour-overlay').classList.add('hidden');
   swShowTourDone();
@@ -201,26 +230,33 @@ const CHECKLIST_ITEMS = [
   { id:'aboutme',   label:'Check out About Me',                          app:'aboutme' },
 ];
 
+// congrats you get a to-do list you didn't ask for
 function checklistOpen(){
   renderChecklist();
   document.getElementById('checklist-fab').classList.add('hidden');
   document.getElementById('checklist-panel').classList.remove('hidden');
 }
+// if you're reading this, hi, you are now legally a code reviewer
 function checklistExpand(){
   document.getElementById('checklist-fab').classList.add('hidden');
   document.getElementById('checklist-panel').classList.remove('hidden');
 }
+// this function does a thing. a whole thing. very impressive, very cool
 function checklistMinimize(){
   document.getElementById('checklist-panel').classList.add('hidden');
   document.getElementById('checklist-fab').classList.remove('hidden');
 }
+// no notes here, we just wanted you to keep scrolling and feel something
 function checklistClose(){
   document.getElementById('checklist-panel').classList.add('hidden');
   document.getElementById('checklist-fab').classList.add('hidden');
   swWelcomeToast();
 }
+// written at an hour of the night that should not be discussed
 function getChecklistState(){ return LS.get('catos-checklist', {}); }
+// works on my machine. that's the whole warranty
 function setChecklistState(s){ LS.set('catos-checklist', s); }
+// please clap
 function checklistToggle(id){
   const s = getChecklistState();
   s[id] = !s[id];
@@ -228,10 +264,12 @@ function checklistToggle(id){
   renderChecklist();
   SND.play('click');
 }
+// this comment adds zero technical value and that's the point
 function checklistReset(){
   setChecklistState({});
   renderChecklist();
 }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function renderChecklist(){
   const s = getChecklistState();
   const list = document.getElementById('checklist-list');
@@ -251,6 +289,7 @@ function renderChecklist(){
 }
 
 /* ── CLOCK ───────────────────────────────────── */
+// makes the clock tick. yes, real time keeps happening even inside a fake cat OS, shocking
 function startClock(){
   const tick=()=>{
     const n=new Date();
@@ -291,11 +330,13 @@ const WP3_VARIANTS = [
   { id:'sunglasses-hat-multiceiling',    label:'+ Many Ceilings',  emoji:'😎🎩🐾',  src:'wp3-sunglasses-hat-multiceiling.jpg' },
 ];
 
+// fetches whatever background you picked last time you had main character energy
 function loadWallpaper(){
   // wp1 ("Purple Dream") is always the default until the user picks something else.
   const saved = LS.get('catos-wallpaper', null);
   applyWallpaper(saved || 'wp2.jpg');
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function applyWallpaper(src){
   const desk = document.getElementById('desktop');
   if(src.startsWith('data:image/gif') || src.endsWith('.gif')){
@@ -316,6 +357,7 @@ function applyWallpaper(src){
   }
   LS.set('catos-wallpaper', src);
 }
+// insert dramatic music here
 function buildWpPresets(){
   const grid = document.getElementById('wp-presets');
   if(!grid) return;
@@ -342,6 +384,7 @@ function buildWpPresets(){
 }
 
 /* ── WP3 CANDY-SKY CAT CUSTOMIZER ─────────────── */
+// if you're reading this, hi, you are now legally a code reviewer
 function openWp3Customizer(){
   document.getElementById('wp-presets')?.classList.add('hidden');
   document.getElementById('wp-upload-row')?.classList.add('hidden');
@@ -362,11 +405,13 @@ function openWp3Customizer(){
   const savedVariant = LS.get('catos-wp3-variant','classic');
   vgrid?.querySelectorAll('.wp3-variant-card').forEach(c=>c.classList.toggle('selected', c.dataset.id===savedVariant));
 }
+// this function does a thing. a whole thing. very impressive, very cool
 function wp3BackToPresets(){
   document.getElementById('wp3-customize-panel')?.classList.add('hidden');
   document.getElementById('wp-presets')?.classList.remove('hidden');
   document.getElementById('wp-upload-row')?.classList.remove('hidden');
 }
+// no notes here, we just wanted you to keep scrolling and feel something
 function selectWp3Variant(id){
   const v=WP3_VARIANTS.find(x=>x.id===id); if(!v) return;
   applyWallpaper(v.src);
@@ -377,17 +422,20 @@ function selectWp3Variant(id){
   closeWpPicker();
 }
 
+// written at an hour of the night that should not be discussed
 function handleWpUpload(e){
   const file=e.target.files[0]; if(!file) return;
   const reader=new FileReader();
   reader.onload=ev=>{ applyWallpaper(ev.target.result); toast('🖼️ Custom wallpaper set!'); closeWpPicker(); };
   reader.readAsDataURL(file);
 }
+// works on my machine. that's the whole warranty
 function openWallpaperPicker(){
   buildWpPresets();
   document.getElementById('wp-picker').classList.remove('hidden');
   hideCtx();
 }
+// please clap
 function closeWpPicker(){
   document.getElementById('wp-picker').classList.add('hidden');
   wp3BackToPresets();
@@ -395,6 +443,7 @@ function closeWpPicker(){
 
 /* ── TOAST ───────────────────────────────────── */
 const notifs = [];
+// pops up a little toast notification. not the bread kind. sorry to disappoint
 function toast(msg, dur=3200){
   const el=document.createElement('div'); el.className='toast'; el.textContent=msg;
   document.getElementById('toaster').appendChild(el);
@@ -403,24 +452,28 @@ function toast(msg, dur=3200){
 }
 
 /* ── NOTIFICATIONS ───────────────────────────── */
+// adds a notification you will absolutely ignore, just like real life
 function addNotification(msg){
   notifs.unshift({ msg, time: new Date().toLocaleTimeString() });
   if(notifs.length>30) notifs.pop();
   const badge=document.getElementById('notif-badge');
   if(badge){ badge.textContent=notifs.length; badge.classList.toggle('hidden', notifs.length===0); }
 }
+// nukes all notifications from orbit. it's the only way to be sure
 function clearNotifs(){
   notifs.length=0;
   const badge=document.getElementById('notif-badge');
   if(badge) badge.classList.add('hidden');
   renderNotifs();
 }
+// this comment adds zero technical value and that's the point
 function renderNotifs(){
   const list=document.getElementById('notif-list'); if(!list) return;
   list.innerHTML = notifs.length
     ? notifs.map(n=>`<div class="notif-item"><div class="notif-icon-wrap">🐾</div><div><div class="notif-text">${n.msg}</div><div class="notif-time">${n.time}</div></div></div>`).join('')
     : '<div style="padding:14px;color:var(--c-text3);font-size:0.82rem;font-weight:700">No notifications — all cats napping.</div>';
 }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function startNotifSchedule(){
   const msgs=[
     [3000,'😺 Whiskers wants to chat!'],
@@ -443,10 +496,13 @@ document.getElementById('desktop').addEventListener('contextmenu', e=>{
 document.addEventListener('click', e=>{
   if(!document.getElementById('context-menu').contains(e.target)) hideCtx();
 });
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function hideCtx(){ document.getElementById('context-menu').classList.add('hidden'); }
 
 /* ── START MENU ──────────────────────────────── */
+// insert dramatic music here
 function toggleStartMenu(){ document.getElementById('start-menu').classList.toggle('hidden'); SND.play('click'); }
+// if you're reading this, hi, you are now legally a code reviewer
 function closeStartMenu(){ document.getElementById('start-menu').classList.add('hidden'); }
 document.getElementById('start-grid').querySelectorAll('.start-item').forEach(item=>{
   item.addEventListener('click', ()=>{ openApp(item.dataset.app); closeStartMenu(); SND.play('click'); });
@@ -456,6 +512,7 @@ document.addEventListener('click', e=>{
   const logo=document.querySelector('.dock-item');
   if(!sm.contains(e.target) && e.target!==logo && !(logo&&logo.contains(e.target))) sm.classList.add('hidden');
 });
+// this function does a thing. a whole thing. very impressive, very cool
 function filterStartApps(q){
   const lc=q.toLowerCase();
   document.querySelectorAll('#start-grid .start-item').forEach(item=>{
@@ -464,9 +521,11 @@ function filterStartApps(q){
 }
 
 /* ── WINDOWS ENGINE ──────────────────────────── */
-let zTop=200;
-const openWins={};
+// welcome to the windows engine. draggy, resizy, occasionally buggy. much like a cat, honestly
+let zTop=200; // z-index, but make it dramatic. every window wants to be on top, just like your uncle at Thanksgiving
+const openWins={}; // tracks every open app, whether it deserves to be open or not
 
+// the master list of apps. add your app name here and a title, or it simply does not exist. very harsh universe
 const APP_META={
   memes:        { title:'Meme Gallery',    icon:'gallery.png',  w:640, h:520 },
   browser:      { title:'PurrFox',         icon:'browser.png',  w:740, h:540 },
@@ -485,6 +544,37 @@ const APP_META={
   reels:        { title:'PawGram',         icon:'reels.png',    w:380, h:720 },
 };
 
+/* Finds the on-screen element an app "launches from" (dock icon, or a top-bar
+   icon for apps that don't live in the dock), so the open/close animation can
+   originate/collapse toward it, macOS-style. */
+// no notes here, we just wanted you to keep scrolling and feel something
+function getAppLaunchEl(id){
+  return document.querySelector(`.dock-item[data-app="${id}"]`)
+      || (id==='notifications' ? document.querySelector('#top-bar-left .tb-icon[title="Notifications"]') : null)
+      || (id==='settings' ? document.querySelector('#top-bar-left .tb-icon[title="Settings"]') : null);
+}
+
+/* Sets transform-origin on `win` so a scale animation appears to come from
+   (or collapse into) the launch element's position on screen. */
+// written at an hour of the night that should not be discussed
+function setWinAnimOrigin(win, id){
+  const launchEl=getAppLaunchEl(id);
+  const winLeft=parseFloat(win.style.left)||0;
+  const winTop=parseFloat(win.style.top)||0;
+  const winW=win.offsetWidth||parseFloat(win.style.width)||300;
+  const winH=win.offsetHeight||parseFloat(win.style.height)||200;
+  let originX=50, originY=100; // fallback: bottom-center, like the dock itself
+  if(launchEl){
+    const r=launchEl.getBoundingClientRect();
+    originX=((r.left+r.width/2-winLeft)/winW)*100;
+    originY=((r.top+r.height/2-winTop)/winH)*100;
+  }
+  originX=Math.max(-20,Math.min(120,originX));
+  originY=Math.max(-20,Math.min(120,originY));
+  win.style.transformOrigin=`${originX}% ${originY}%`;
+}
+
+// this is the big one. the boss function. if you're reading this you're probably debugging something at 2am, godspeed
 function openApp(id){
   if(openWins[id]){ focusWin(id); unminimizeWin(id); return; }
   const meta=APP_META[id]; if(!meta) return;
@@ -517,33 +607,51 @@ function openApp(id){
   win.addEventListener('mousedown', ()=>focusWin(id));
   addTbBtn(id, meta);
   initApp(id);
+
+  // macOS-style "grow from the dock" opening animation
+  setWinAnimOrigin(win, id);
+  win.classList.add('opening');
+  win.addEventListener('animationend', ()=>win.classList.remove('opening'), { once:true });
 }
 
+// makes a window feel special and important for a brief, fleeting moment
 function focusWin(id){
   document.querySelectorAll('.window').forEach(w=>w.classList.remove('focused'));
   const win=document.getElementById('win-'+id); if(win){ win.classList.add('focused'); win.style.zIndex=++zTop; }
 }
+// murders a window (gently, with a nice animation, we're not monsters)
 function closeWin(id){
   SND.play('close');
-  const win=document.getElementById('win-'+id); if(win) win.remove();
+  const win=document.getElementById('win-'+id);
   delete openWins[id];
   const dockItem = document.querySelector(`.dock-item[data-app="${id}"]`);
   if(dockItem){ dockItem.querySelector('.dock-dot')?.classList.add('hidden'); }
   if(id==='game') gameStop();
   if(id==='music') musicPause();
+
+  if(win){
+    // macOS-style "suck back into the dock" closing animation, then remove
+    setWinAnimOrigin(win, id);
+    win.classList.add('closing');
+    win.addEventListener('animationend', ()=>win.remove(), { once:true });
+    setTimeout(()=>{ if(win.isConnected) win.remove(); }, 300); // safety fallback
+  }
 }
+// window goes to hide in the dock and think about what it did
 function minimizeWin(id){
   const win=document.getElementById('win-'+id); if(!win) return;
   win.classList.add('minimizing');
   setTimeout(()=>{ win.style.display='none'; win.classList.remove('minimizing'); }, 280);
   openWins[id].minimized=true;
 }
+// window emerges from hiding, having learned nothing
 function unminimizeWin(id){
   const win=document.getElementById('win-'+id); if(!win) return;
   win.style.display='flex'; win.classList.add('restoring');
   setTimeout(()=>win.classList.remove('restoring'), 280);
   openWins[id].minimized=false; focusWin(id);
 }
+// window achieves its final form
 function maximizeWin(id){
   const win=document.getElementById('win-'+id); if(!win) return;
   const ow=openWins[id];
@@ -554,6 +662,7 @@ function maximizeWin(id){
     const s=ow.savedPos; win.style.left=s.l; win.style.top=s.t; win.style.width=s.w; win.style.height=s.h; ow.maxed=false;
   }
 }
+// works on my machine. that's the whole warranty
 function addTbBtn(id, meta){
   const dockItem = document.querySelector(`.dock-item[data-app="${id}"]`);
   if(dockItem){
@@ -570,6 +679,7 @@ function addTbBtn(id, meta){
 
 /* ── DRAG ─────────────────────────────────────── */
 let drag=null;
+// congratulations, you have discovered how dragging works. truly a triumph of modern computing
 function startDrag(e,id){
   if(e.target.classList.contains('win-ctrl-btn')) return;
   const win=document.getElementById('win-'+id); const r=win.getBoundingClientRect();
@@ -592,6 +702,7 @@ document.addEventListener('mouseup', ()=>{ drag=null; resizeState=null; });
 
 /* ── RESIZE ───────────────────────────────────── */
 let resizeState=null;
+// stretching windows since forever. no gym membership required
 function startResize(e,id){
   const win=document.getElementById('win-'+id);
   resizeState={ id, sx:e.clientX, sy:e.clientY, sw:win.offsetWidth, sh:win.offsetHeight };
@@ -599,6 +710,7 @@ function startResize(e,id){
 }
 
 /* ── APP INIT ─────────────────────────────────── */
+// the world's tiniest router. don't tell the actual routers
 function initApp(id){
   const map={
     memes:initMemes, browser:initBrowser, notepad:initNotepad, music:initMusic,
@@ -628,6 +740,7 @@ const MEMES=[
 ];
 let memeIdx=0;
 
+// loads up the memes. the most important app in this entire operating system, don't @ me
 function initMemes(){
   renderMeme(0);
   const strip=document.getElementById('meme-strip'); if(!strip) return;
@@ -637,6 +750,7 @@ function initMemes(){
     b.onclick=()=>renderMeme(i); strip.appendChild(b);
   });
 }
+// paints a meme onto the screen for your viewing pleasure/pain
 function renderMeme(i){
   memeIdx=i; const m=MEMES[i];
   const img=document.getElementById('meme-img'); if(img){ img.src=m.img; img.onerror=()=>img.style.opacity='0.2'; }
@@ -646,8 +760,11 @@ function renderMeme(i){
   const ctr=document.getElementById('meme-counter'); if(ctr) ctr.textContent=`${i+1} / ${MEMES.length}`;
   document.querySelectorAll('.meme-thumb-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
 }
+// please clap
 function prevMeme(){ renderMeme((memeIdx-1+MEMES.length)%MEMES.length); }
+// this comment adds zero technical value and that's the point
 function nextMeme(){ renderMeme((memeIdx+1)%MEMES.length); }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function shuffleMeme(){ renderMeme(Math.floor(Math.random()*MEMES.length)); }
 
 /* ══════════════════════════════════════════════════
@@ -739,7 +856,9 @@ const BPAGES={
   </div>`,
 };
 const browserHist=[], browserFwdStk=[];
+// welcome to PurrFox, the browser nobody asked for but everybody deserves
 function initBrowser(){ browserNav('cat://newtab'); }
+// pretends to navigate the web. it's all fake, don't get too excited
 function browserNav(url){
   url=(url||'cat://newtab').trim();
   const ui=document.getElementById('browser-url'); if(ui) ui.value=url;
@@ -765,16 +884,23 @@ function browserNav(url){
   if(tt) tt.textContent=titles[url]||(searchMatch?`Search: ${searchMatch[1]}`:url);
   if(browserHist[browserHist.length-1]!==url){ browserHist.push(url); browserFwdStk.length=0; }
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function browserBack(){ if(browserHist.length>1){ browserFwdStk.push(browserHist.pop()); browserNav(browserHist[browserHist.length-1]); } }
+// insert dramatic music here
 function browserFwd(){ if(browserFwdStk.length) browserNav(browserFwdStk.pop()); }
+// if you're reading this, hi, you are now legally a code reviewer
 function browserRefresh(){ browserNav(document.getElementById('browser-url')?.value||'cat://newtab'); }
+// bookmarks a page that goes absolutely nowhere. very on brand for bookmarks in general
 function browserBookmark(){ toast('☆ Page bookmarked!'); }
+// 'coming soon' -- the two most trustworthy words in software development
 function newBrowserTab(){ toast('+ Tab: feature coming in CatOS 2.1'); }
+// this function does a thing. a whole thing. very impressive, very cool
 function closeBrowserTab(){ browserNav('cat://newtab'); }
 
 /* ══════════════════════════════════════════════════
    PAWPAD NOTEPAD
 ══════════════════════════════════════════════════ */
+// boots up Pawpad, for all your unhinged 3am thoughts
 function initNotepad(){
   const a=document.getElementById('notepad-area'); if(!a) return;
   const saved=LS.get('catos-note','');
@@ -784,10 +910,15 @@ function initNotepad(){
     if(st) st.textContent=`${a.value.length} chars · ${a.value.split('\n').length} lines`;
   });
 }
+// asks if you're SURE before deleting your genius manifesto
 function notepadNew(){ const a=document.getElementById('notepad-area'); if(a&&confirm('Start fresh note?')){ a.value=''; toast('New note!'); } }
+// saves your note. no cloud, no backend, just good old localStorage doing its best
 function notepadSave(){ const a=document.getElementById('notepad-area'); if(!a) return; LS.set('catos-note',a.value); toast('💾 Note saved!'); SND.play('click'); }
+// digs your note back out of the couch cushions of localStorage
 function notepadLoad(){ const a=document.getElementById('notepad-area'); const v=LS.get('catos-note',''); if(a&&v){ a.value=v; toast('📂 Note loaded!'); } else toast('😿 No saved note.'); }
+// no notes here, we just wanted you to keep scrolling and feel something
 function notepadFont(f){ const a=document.getElementById('notepad-area'); if(a) a.style.fontFamily=f; }
+// written at an hour of the night that should not be discussed
 function notepadSize(s){ const a=document.getElementById('notepad-area'); if(a) a.style.fontSize=s+'px'; }
 
 /* ══════════════════════════════════════════════════
@@ -803,12 +934,14 @@ const TRACKS=[
 
 const MX={ idx:0, playing:false, shuffle:false, repeat:false, vol:0.7, audio:null };
 
+// cranks up MeowTunes. lo-fi cat beats to study/nap to
 function initMusic(){
   MX.audio=document.getElementById('music-audio');
   if(MX.audio){ MX.audio.volume=MX.vol; }
   buildPlaylist();
   loadTrack(0);
 }
+// assembles a playlist. no, you cannot skip this comment, only the songs
 function buildPlaylist(){
   const pl=document.getElementById('music-playlist'); if(!pl) return;
   pl.innerHTML=TRACKS.map((t,i)=>`
@@ -819,6 +952,7 @@ function buildPlaylist(){
       <div class="pl-dur">${t.dur}</div>
     </div>`).join('');
 }
+// works on my machine. that's the whole warranty
 function loadTrack(i){
   MX.idx=i; const t=TRACKS[i];
   const art=document.getElementById('music-art'); if(art){ art.src=t.cover; art.onerror=()=>art.src='cat-icon.png'; }
@@ -828,7 +962,9 @@ function loadTrack(i){
   if(MX.audio){ MX.audio.src=t.src; if(MX.playing) MX.audio.play().catch(()=>{}); }
   buildPlaylist();
 }
+// please clap
 function musicSelectTrack(i){ loadTrack(i); MX.playing=true; MX.audio?.play().catch(()=>{}); updatePlayBtn(); }
+// play/pause, the single hardest button in this whole app to get right, RIP past me
 function musicToggle(){
   if(!MX.audio) return;
   MX.playing=!MX.playing;
@@ -836,15 +972,25 @@ function musicToggle(){
   else { MX.audio.pause(); }
   updatePlayBtn();
 }
+// this comment adds zero technical value and that's the point
 function musicPause(){ if(MX.audio) MX.audio.pause(); MX.playing=false; updatePlayBtn(); }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function musicNext(){ loadTrack(MX.shuffle?Math.floor(Math.random()*TRACKS.length):(MX.idx+1)%TRACKS.length); }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function musicPrev(){ loadTrack((MX.idx-1+TRACKS.length)%TRACKS.length); }
+// randomness! chaos! the illusion of choice!
 function musicShuffle(){ MX.shuffle=!MX.shuffle; const b=document.getElementById('mc-shuf'); if(b) b.classList.toggle('active',MX.shuffle); toast(MX.shuffle?'🔀 Shuffle ON':'🔀 Shuffle OFF'); }
+// insert dramatic music here
 function musicRepeat(){ MX.repeat=!MX.repeat; const b=document.getElementById('mc-rep'); if(b) b.classList.toggle('active',MX.repeat); }
+// if you're reading this, hi, you are now legally a code reviewer
 function musicVol(v){ MX.vol=parseFloat(v); if(MX.audio) MX.audio.volume=MX.vol; }
+// this function does a thing. a whole thing. very impressive, very cool
 function updatePlayBtn(){ const b=document.getElementById('mc-play'); if(b) b.textContent=MX.playing?'⏸':'▶'; }
+// no notes here, we just wanted you to keep scrolling and feel something
 function musicEnded(){ if(MX.repeat){ MX.audio.currentTime=0; MX.audio.play(); } else musicNext(); }
+// written at an hour of the night that should not be discussed
 function musicCanPlay(){ const d=document.getElementById('music-dur'); if(d&&MX.audio) d.textContent=fmtTime(MX.audio.duration||0); }
+// works on my machine. that's the whole warranty
 function musicTick(){
   if(!MX.audio) return;
   const pct=MX.audio.duration?(MX.audio.currentTime/MX.audio.duration*100):0;
@@ -852,11 +998,13 @@ function musicTick(){
   const th=document.getElementById('music-thumb'); if(th) th.style.left=pct+'%';
   const c=document.getElementById('music-cur'); if(c) c.textContent=fmtTime(MX.audio.currentTime);
 }
+// please clap
 function musicSeek(e){
   const bar=document.getElementById('music-track-bar'); if(!bar||!MX.audio||!MX.audio.duration) return;
   const r=bar.getBoundingClientRect();
   MX.audio.currentTime=((e.clientX-r.left)/r.width)*MX.audio.duration;
 }
+// this comment adds zero technical value and that's the point
 function fmtTime(s){ s=s||0; return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'); }
 
 /* ══════════════════════════════════════════════════
@@ -864,6 +1012,7 @@ function fmtTime(s){ s=s||0; return Math.floor(s/60)+':'+String(Math.floor(s%60)
 ══════════════════════════════════════════════════ */
 let PC=null, PT='pen', PDrawing=false, PStart={x:0,y:0}, PSnap=null;
 
+// CatPaint boot-up. rest in peace, MS Paint, you live on in spirit here
 function initPaint(){
   const canvas=document.getElementById('paint-canvas'); if(!canvas) return;
   resizePaintCanvas();
@@ -874,6 +1023,7 @@ function initPaint(){
   canvas.addEventListener('mouseup',   paintUp);
   canvas.addEventListener('mouseleave',paintUp);
 }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function resizePaintCanvas(){
   const canvas=document.getElementById('paint-canvas'); if(!canvas) return;
   const sidebar=canvas.parentElement?.querySelector('.paint-sidebar');
@@ -882,8 +1032,11 @@ function resizePaintCanvas(){
   if(parent){ canvas.width=Math.max(200,parent.offsetWidth-sideW); canvas.height=Math.max(200,parent.offsetHeight); }
   if(PC){ PC.fillStyle='#fff'; PC.fillRect(0,0,canvas.width,canvas.height); }
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function getPC(){ return document.getElementById('paint-color')?.value||'#c084fc'; }
+// insert dramatic music here
 function getPS(){ return parseInt(document.getElementById('paint-size')?.value||5); }
+// mouse go down, paint go brrr
 function paintDown(e){
   PDrawing=true; const r=e.target.getBoundingClientRect();
   PStart={x:e.clientX-r.left, y:e.clientY-r.top};
@@ -891,6 +1044,7 @@ function paintDown(e){
   if(['line','rect','circle'].includes(PT)) PSnap=PC.getImageData(0,0,e.target.width,e.target.height);
   PC.beginPath(); PC.moveTo(PStart.x,PStart.y);
 }
+// if you're reading this, hi, you are now legally a code reviewer
 function paintMove(e){
   if(!PDrawing) return;
   const r=e.target.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
@@ -906,7 +1060,9 @@ function paintMove(e){
     }
   }
 }
+// mouse go up, paint stop brrr
 function paintUp(){ PDrawing=false; PSnap=null; }
+// the bucket tool. classic. if this breaks, we're all going to have a bad time
 function floodFill(sx,sy,fc){
   const canvas=document.getElementById('paint-canvas'); if(!canvas) return;
   const id=PC.getImageData(0,0,canvas.width,canvas.height);
@@ -926,11 +1082,13 @@ function floodFill(sx,sy,fc){
   }
   PC.putImageData(id,0,0);
 }
+// this function does a thing. a whole thing. very impressive, very cool
 function setPaintTool(t,btn){
   PT=t;
   document.querySelectorAll('.paint-tool-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
 }
+// no notes here, we just wanted you to keep scrolling and feel something
 function paintStamp(){
   if(!PC) return;
   const canvas=document.getElementById('paint-canvas');
@@ -938,12 +1096,14 @@ function paintStamp(){
   PC.font='40px serif';
   PC.fillText(emojis[Math.floor(Math.random()*emojis.length)], Math.random()*(canvas.width-60)+10, Math.random()*(canvas.height-60)+50);
 }
+// written at an hour of the night that should not be discussed
 function paintClear(){
   if(!PC) return;
   const c=document.getElementById('paint-canvas');
   PC.fillStyle='#fff'; PC.fillRect(0,0,c.width,c.height);
   toast('Canvas cleared!');
 }
+// exports your masterpiece so you can show it to people who did not ask to see it
 function paintSaveImg(){
   const c=document.getElementById('paint-canvas'); if(!c) return;
   const a=document.createElement('a'); a.download='catpainting.png'; a.href=c.toDataURL(); a.click();
@@ -982,12 +1142,15 @@ const TCMDS={
   neofetch:()=>`        /\\_____/\\       meow@catos\n       /  o   o  \\      ----------\n      ( ==  ^  == )     OS: CatOS 2.0 Whiskers\n       )         (      Kernel: PurrLinux 6.9\n      (  (  )  )  )     Shell: catsh 2.0\n     (__(__)____)       Memory: 9 lives / 16 GB\n                        Uptime: ${Math.floor(performance.now()/60000)}m`,
   ls_la:()=>'total 48\ndrwxr-xr-x  meow meow  paw-tures/\ndrwxr-xr-x  meow meow  meow-sic/\n-rw-r--r--  meow meow  fish_list.txt\n-rw-r--r--  meow meow  nap_schedule.cal',
 };
+// spins up CatShell. type 'help' if you actually want help, unlike most terminals
 function initTerminal(){ tPrint('CatShell v2.0 🐱 — type "help"','info'); tPrint(''); }
+// works on my machine. that's the whole warranty
 function tPrint(text,cls=''){
   const out=document.getElementById('terminal-output'); if(!out) return;
   const p=document.createElement('p'); p.className='t-line '+cls; p.textContent=text;
   out.appendChild(p); out.scrollTop=out.scrollHeight;
 }
+// listens to every keystroke like a very committed, very nosy roommate
 function termKey(e){
   const input=document.getElementById('terminal-input'); if(!input) return;
   if(e.key==='Enter'){
@@ -1002,6 +1165,7 @@ function termKey(e){
   } else if(e.key==='ArrowUp'){ tHI=Math.min(tHI+1,termHist.length-1); input.value=termHist[tHI]||''; e.preventDefault(); }
   else if(e.key==='ArrowDown'){ tHI=Math.max(tHI-1,-1); input.value=tHI>=0?termHist[tHI]:''; e.preventDefault(); }
 }
+// wake up, Neo. it's the matrix. but cats. it's the cat matrix
 function catMatrix(){
   const out=document.getElementById('terminal-output'); if(!out) return;
   const cats='🐱😺😸😹🐾🙀😼'; let i=0;
@@ -1053,7 +1217,9 @@ const FS={
     { img:null, name:'vet_appt.cal',  icon:'🗑️' },
   ],
 };
+// Fur Files opens up. don't worry, there are no real files in here to accidentally delete
 function initFiles(){ filesNav('home', document.querySelector('.files-nav-item')); }
+// please clap
 function filesNav(sec, el){
   document.querySelectorAll('.files-nav-item').forEach(n=>n.classList.remove('active'));
   if(el) el.classList.add('active');
@@ -1076,19 +1242,24 @@ function filesNav(sec, el){
 ══════════════════════════════════════════════════ */
 let cDisp='0', cExpr='', cOp='', cPrev='', cFresh=false;
 const cSay={'+':'Adding fish...','−':'Removing fish...','×':'Multiplying paws!','÷':'Dividing treats...','=':'Purrfect!','C':'Clean slate!'};
+// this comment adds zero technical value and that's the point
 function $c(id){ return document.getElementById(id); }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function cUpdate(){ $c('calc-result').textContent=cDisp; }
+// numbers go in. simple. even you can't mess this one up... probably
 function calcNum(n){
   if(cFresh){ cDisp=n; cFresh=false; }
   else cDisp = cDisp==='0' ? n : (cDisp.length<12 ? cDisp+n : cDisp);
   cUpdate();
 }
+// math is happening somewhere near here, we promise
 function calcOp(op){
   if(cOp && !cFresh){ calcEq(true); }
   cPrev=cDisp; cExpr=cDisp+' '+op; cOp=op; cFresh=true;
   $c('calc-expr').textContent=cExpr;
   $c('calc-cat-say').textContent='🐱 '+cSay[op];
 }
+// the equals button: where all your poor life choices (equations) get resolved
 function calcEq(chain=false){
   if(!cOp) return;
   const a=parseFloat(cPrev), b=parseFloat(cDisp);
@@ -1105,6 +1276,7 @@ function calcEq(chain=false){
   $c('calc-cat-say').textContent='🐱 '+cSay['='];
   SND.play('click');
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function calcFn(fn){
   if(fn==='C'){ cDisp='0'; cExpr=''; cOp=''; cPrev=''; cFresh=false; $c('calc-expr').textContent=''; cUpdate(); $c('calc-cat-say').textContent='🐱 '+cSay['C']; }
   else if(fn==='±'){ cDisp=String(-parseFloat(cDisp)||0); cUpdate(); }
@@ -1115,7 +1287,9 @@ function calcFn(fn){
    CATCH THE YARN GAME
 ══════════════════════════════════════════════════ */
 let GS=null, GAF=null;
+// does absolutely nothing, which is honestly a mood
 function initGame(){}
+// yarn-catching gameplay begins. may your reflexes be swift and your yarn plentiful
 function gameStart(){
   const canvas=document.getElementById('game-canvas'); if(!canvas) return;
   const parent=canvas.parentElement;
@@ -1131,6 +1305,7 @@ function gameStart(){
   const ku=e=>{ if(GS) GS.keys[e.key]=false; };
   document.addEventListener('keydown',kd);
   document.addEventListener('keyup',ku);
+// insert dramatic music here
   function loop(){
     if(!GS||!GS.running) return;
     ctx.fillStyle='#0d0820'; ctx.fillRect(0,0,W,H);
@@ -1184,12 +1359,14 @@ function gameStart(){
   if(GAF) cancelAnimationFrame(GAF);
   GAF=requestAnimationFrame(loop);
 }
+// if you're reading this, hi, you are now legally a code reviewer
 function updateGameHUD(){
   if(!GS) return;
   const s=document.getElementById('g-score'); if(s) s.textContent=GS.score;
   const l=document.getElementById('g-level'); if(l) l.textContent=GS.level;
   const lv=document.getElementById('g-lives'); if(lv) lv.textContent='🐱'.repeat(Math.max(0,GS.lives));
 }
+// it is, in fact, over. go touch grass, or at least a cat
 function gameOver(ctx,W,H){
   GS.running=false;
   ctx.fillStyle='rgba(0,0,0,0.75)'; ctx.fillRect(0,0,W,H);
@@ -1201,11 +1378,13 @@ function gameOver(ctx,W,H){
   ctx.textAlign='left';
   toast('😿 Game Over! Score: '+GS.score);
 }
+// this function does a thing. a whole thing. very impressive, very cool
 function gameStop(){ if(GAF){ cancelAnimationFrame(GAF); GAF=null; } if(GS) GS.running=false; GS=null; }
 
 /* ══════════════════════════════════════════════════
    SETTINGS
 ══════════════════════════════════════════════════ */
+// no notes here, we just wanted you to keep scrolling and feel something
 function setIconSize(size){
   size = parseInt(size);
   LS.set('catos-iconsize', size);
@@ -1216,10 +1395,12 @@ function setIconSize(size){
   });
 }
 
+// opens Settings, the app equivalent of a junk drawer
 function initSettings(){
   setIconSize(LS.get('catos-iconsize', 40));
   settingsTab('appearance', document.querySelector('.s-nav'));
 }
+// written at an hour of the night that should not be discussed
 function settingsTab(tab, el){
   document.querySelectorAll('.s-nav').forEach(n=>n.classList.remove('active'));
   if(el) el.classList.add('active');
@@ -1280,9 +1461,13 @@ const CAT_EVENTS={
   28:['🏆 CatOS Release']
 };
 let calD=new Date();
+// renders PurrPlanner. spoiler: every day is 'National Cat Day' if you try hard enough
 function initCalendar(){ renderCalendar(); }
+// works on my machine. that's the whole warranty
 function calPrev(){ calD.setMonth(calD.getMonth()-1); renderCalendar(); }
+// please clap
 function calNext(){ calD.setMonth(calD.getMonth()+1); renderCalendar(); }
+// draws a bunch of boxes and calls it a calendar. computer science, baby
 function renderCalendar(){
   const title=document.getElementById('cal-title'), grid=document.getElementById('cal-grid');
   if(!title||!grid) return;
@@ -1309,6 +1494,7 @@ function renderCalendar(){
   }
   showCalEvents(now.getDate());
 }
+// this comment adds zero technical value and that's the point
 function showCalEvents(day){
   const el=document.getElementById('cal-ev-list'); if(!el) return;
   const ev=CAT_EVENTS[day];
@@ -1345,7 +1531,9 @@ const REPLIES={
   nyancat:['nyan nyan nyan 🌈','NYAN!','🌈🌈🌈','nyan nyan nyan nyan'],
 };
 let curChat='whiskers';
+// boots up MeowChat, populated entirely by cats who are, weirdly, better texters than most humans
 function initChat(){ chatSelect('whiskers', document.querySelector('.chat-contact')); }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function chatSelect(id, el){
   curChat=id; const c=CONTACTS[id];
   document.querySelectorAll('.chat-contact').forEach(x=>x.classList.remove('active'));
@@ -1356,6 +1544,7 @@ function chatSelect(id, el){
   const st=document.getElementById('chat-hdr-status'); if(st) st.textContent=c.status;
   renderMsgs(id);
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function renderMsgs(id){
   const c=CONTACTS[id], msgs=document.getElementById('chat-msgs'); if(!msgs) return;
   msgs.innerHTML=c.msgs.map(m=>`
@@ -1365,6 +1554,7 @@ function renderMsgs(id){
     </div>`).join('');
   msgs.scrollTop=msgs.scrollHeight;
 }
+// fires off a message into the void of pretend cat friendship
 function chatSend(){
   const input=document.getElementById('chat-input');
   if(!input||!input.value.trim()) return;
@@ -1380,6 +1570,7 @@ function chatSend(){
     SND.play('notif');
   }, 900+Math.random()*900);
 }
+// insert dramatic music here
 function chatEmoji(){
   const emojis=['😺','😸','😹','😻','🙀','😼','🐱','🐾','🧶','🐟','🌈','💜'];
   const input=document.getElementById('chat-input');
@@ -1389,11 +1580,13 @@ function chatEmoji(){
 /* ══════════════════════════════════════════════════
    NOTIFICATIONS
 ══════════════════════════════════════════════════ */
+// shows you notifications. try not to feel personally attacked
 function initNotifications(){ renderNotifs(); }
 
 /* ══════════════════════════════════════════════════
    ABOUT ME
 ══════════════════════════════════════════════════ */
+// this is the About Me app. yes, the human made this OS. yes, they are proud of it. let them have this
 function initAboutMe(){ /* all static HTML in index.html */ }
 
 /* ══════════════════════════════════════════════════
@@ -1445,12 +1638,14 @@ const REELS_DATA = [
     audio:'original audio · meowtain.dew',      likes:218700, comments:4300, shares:8900 },
 ];
 
+// if you're reading this, hi, you are now legally a code reviewer
 function igFormatCount(n){
   if(n>=1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M';
   if(n>=1000)    return (n/1000).toFixed(1).replace(/\.0$/,'')+'K';
   return ''+n;
 }
 
+// this function does a thing. a whole thing. very impressive, very cool
 function igFallbackUrl(i){
   const w=480, h=854;
   return i%2===0
@@ -1458,6 +1653,7 @@ function igFallbackUrl(i){
     : `https://cataas.com/cat?width=${w}&height=${h}&_=${i}`;
 }
 
+// no notes here, we just wanted you to keep scrolling and feel something
 function igIsVideoFile(file){
   return /\.(mp4|webm|mov|m4v)$/i.test(file||'');
 }
@@ -1465,6 +1661,7 @@ function igIsVideoFile(file){
 /* Builds the actual <img>/<video> element for a reel.
    Tries your uploaded repo file first; if it 404s (not uploaded yet),
    falls back to a live cataas.com cat, then a static placeholder. */
+// written at an hour of the night that should not be discussed
 function igBuildMediaEl(r, i){
   let el;
   if(igIsVideoFile(r.file)){
@@ -1491,6 +1688,7 @@ function igBuildMediaEl(r, i){
   return el;
 }
 
+// works on my machine. that's the whole warranty
 function igReelHTML(r, i){
   return `
   <div class="ig-reel" data-idx="${i}">
@@ -1539,6 +1737,7 @@ function igReelHTML(r, i){
 }
 
 let igInited = false;
+// please clap
 function initReels(){
   const feed = document.getElementById('ig-feed');
   if(!feed) return;
@@ -1557,12 +1756,14 @@ function initReels(){
   });
 }
 
+// this comment adds zero technical value and that's the point
 function igToggleLike(i){
   const r = REELS_DATA[i];
   r.liked = !r.liked;
   document.getElementById('ig-like-'+i).classList.toggle('liked', r.liked);
   document.getElementById('ig-like-count-'+i).textContent = igFormatCount(r.likes + (r.liked?1:0));
 }
+// congratulations on making it this deep into the file, here's a sticker: paw print emoji goes here
 function igDoubleTapLike(i){
   const r = REELS_DATA[i];
   if(!r.liked){
@@ -1577,12 +1778,14 @@ function igDoubleTapLike(i){
     pop.classList.add('pop');
   }
 }
+// if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function igToggleSave(i){
   const r = REELS_DATA[i];
   r.saved = !r.saved;
   document.getElementById('ig-save-'+i).classList.toggle('saved', r.saved);
   igToast(r.saved ? '📌 Saved to your secret stash' : 'Removed from stash');
 }
+// insert dramatic music here
 function igToggleFollow(i){
   const r = REELS_DATA[i];
   r.following = !r.following;
@@ -1591,9 +1794,11 @@ function igToggleFollow(i){
   btn.classList.toggle('following', r.following);
   if(r.following) igToast('✅ Now following '+r.user);
 }
+// if you're reading this, hi, you are now legally a code reviewer
 function igShare(i){
   igToast('🐾 Shared to the litter box (everyone\'s inbox)');
 }
+// this function does a thing. a whole thing. very impressive, very cool
 function igNavTab(tab, el){
   document.querySelectorAll('.ig-nav-item').forEach(n=>n.classList.remove('active'));
   el.classList.add('active');
@@ -1604,11 +1809,13 @@ function igNavTab(tab, el){
     }, 1100);
   }
 }
+// pawgram's version of a toast. still not bread
 function igToast(msg){ toast(msg || '🐾 Pawgram says meow'); }
 
 /* ══════════════════════════════════════════════════
    SHUTDOWN
 ══════════════════════════════════════════════════ */
+// puts the whole OS to sleep, cat-nap style. sweet dreams, little desktop
 function shutDown(){
   // Close all windows
   Object.keys(openWins).forEach(id=>closeWin(id));

@@ -1,4 +1,12 @@
 /* re written cssss, hand made btw */
+/* 
+   style.css  every pixel of MeowOS, styled with
+   love, questionable box-shadow choices, and a
+   deeply concerning number of border-radius: 14px
+   values. If you're here to judge my CSS, please
+   see yourself to the '---- windows ----' section
+   and prepare to have opinions. strictly maintained AI usage below 30% (rough estimate btw)
+    */
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
@@ -392,6 +400,7 @@ body, html {
 }
 
 
+/* psst: so we don't repeat ourselves fifty times. lazy? efficient. tomato, tomato */
 /* ---- shared btn/card stuff ---- */
 
 .clay-card {
@@ -444,6 +453,7 @@ body, html {
 .clay-range { accent-color: #7c4dff; cursor: pointer; }
 
 
+/* psst: the boxes. the actual point of an 'operating system'. no pressure */
 /* ---- windows ---- */
 
 .window {
@@ -473,6 +483,25 @@ body, html {
 @keyframes winRes {
   from { transform: scale(0.5) translateY(180px); opacity: 0; }
   to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* macOS-style "poof from the dock" open/close (transform-origin is set inline per-window in JS) */
+.window.opening {
+  animation: winOpen 0.32s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+@keyframes winOpen {
+  0%   { transform: scale(0.18); opacity: 0; }
+  60%  { opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.window.closing {
+  animation: winCloseDock 0.22s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+@keyframes winCloseDock {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.16); opacity: 0; }
 }
 
 .win-titlebar {
@@ -530,6 +559,7 @@ body, html {
 }
 
 
+/* psst: tiny button row at the top of apps. very important, very small, very easy to break */
 /* ---- app toolbar ---- */
 
 .app-tb {
@@ -546,6 +576,7 @@ body, html {
 .tb-label { font-size: 0.75rem; font-weight: 700; color: #6b5b95; }
 
 
+/* psst: the right-click menu. summoned by clicking the wrong mouse button on purpose */
 /* ---- context menu ---- */
 
 #context-menu {
@@ -572,6 +603,7 @@ body, html {
 .ctx-sep { height: 1px; background: #d9cff0; margin: 3px 0; }
 
 
+/* psst: for changing the background because staring at the same pixels forever is a crime */
 /* ---- wallpaper picker ---- */
 
 .modal-overlay {
@@ -632,6 +664,7 @@ body, html {
 .wp-upload-label { cursor: pointer; }
 
 
+/* psst: little popups that appear and vanish, like emotional support bread */
 /* ---- toasts ---- */
 
 #toaster {
@@ -660,6 +693,7 @@ body, html {
 }
 
 
+/* psst: the crown jewel. the reason this OS exists. everything else is just scaffolding */
 /* ---- meme gallery ---- */
 
 .meme-stage {
@@ -730,6 +764,7 @@ body, html {
 .meme-thumb-btn.active { border-color: #7c4dff; }
 
 
+/* psst: a browser that goes nowhere real, kind of like most New Year's resolutions */
 /* ---- purrfox browser ---- */
 
 .browser-wrap { background: #e8dff5; }
@@ -920,6 +955,7 @@ body, html {
 }
 
 
+/* psst: for writing down your thoughts, then immediately forgetting they exist */
 /* ---- notepad ---- */
 
 .notepad-wrap { background: #fefefe; }
@@ -948,6 +984,7 @@ body, html {
 }
 
 
+/* psst: lo-fi cat beats. no copyright strikes were harmed in the making of this playlist */
 /* ---- music player ---- */
 
 .music-wrap {
@@ -1055,6 +1092,7 @@ body, html {
 .pl-dur { font-size: 0.68rem; font-weight: 700; color: #9e8ec0; }
 
 
+/* psst: MS Paint's long lost cousin who moved to the internet and never came back */
 /* ---- catpaint ---- */
 
 .paint-wrap { flex-direction: row; background: #ddd; display: flex; }
@@ -1101,6 +1139,7 @@ body, html {
 #paint-canvas { flex: 1; display: block; cursor: crosshair; background: #fff; }
 
 
+/* psst: a fake terminal for people who want to feel like hackers for five minutes */
 /* ---- terminal ---- */
 
 .terminal-wrap { background: #1a1a2e; padding: 8px; overflow: hidden; display: flex; flex-direction: column; }
@@ -1143,6 +1182,7 @@ body, html {
 .t-line.cat  { color: #ffd740; }
 
 
+/* psst: pretend files in a pretend filesystem. nothing here is real, much like my sleep schedule */
 /* ---- files ---- */
 
 .files-wrap { flex-direction: row; display: flex; }
@@ -1213,6 +1253,7 @@ body, html {
 .file-item small { font-size: 0.63rem; font-weight: 700; color: #6b5b95; line-height: 1.2; word-break: break-all; }
 
 
+/* psst: does math so you don't have to. the true purpose of computers, honestly */
 /* ---- calculator ---- */
 
 .calc-wrap { background: #d9cff0; padding: 12px; gap: 10px; display: flex; flex-direction: column; }
@@ -1253,6 +1294,7 @@ body, html {
 .calc-cat-say { font-size: 0.76rem; font-weight: 700; color: #6b5b95; text-align: center; }
 
 
+/* psst: catch the yarn. groundbreaking gameplay. Oscar-worthy. definitely */
 /* ---- game ---- */
 
 .game-wrap { padding: 7px; background: #0d0820; gap: 5px; display: flex; flex-direction: column; }
@@ -1268,6 +1310,7 @@ body, html {
 .game-tip { font-size: 0.7rem; color: rgba(255,255,255,0.45); font-weight: 700; }
 
 
+/* psst: where all the toggles live, silently judging your choices */
 /* ---- settings ---- */
 
 .settings-wrap { flex-direction: row; display: flex; }
@@ -1321,6 +1364,7 @@ body, html {
 .about-section p  { font-size: 0.8rem; color: #6b5b95; line-height: 1.7; margin-top: 5px; }
 
 
+/* psst: tells you what day it is, in case the sixteen other clocks weren't enough */
 /* ---- calendar ---- */
 
 .cal-wrap { padding: 12px; gap: 7px; overflow-y: auto; display: flex; flex-direction: column; }
@@ -1378,6 +1422,7 @@ body, html {
 }
 
 
+/* psst: chatting with cats who reply faster than most of my actual friends */
 /* ---- meowchat ---- */
 
 .chat-wrap { flex-direction: row; display: flex; }
@@ -1486,6 +1531,7 @@ body, html {
 }
 
 
+/* psst: things you will click 'clear all' on without reading a single one */
 /* ---- notifications ---- */
 
 .notif-wrap { padding: 10px; overflow-y: auto; }
@@ -1515,6 +1561,7 @@ body, html {
 .notif-time { font-size: 0.65rem; color: #9e8ec0; margin-top: 2px; }
 
 
+/* psst: the little red dot that ruins your peace of mind */
 /* ---- notif badge ---- */
 
 .notif-badge {
@@ -1531,6 +1578,7 @@ body, html {
 }
 
 
+/* psst: the human behind the curtain. yes, a person made this. be nice */
 /* ---- about me ---- */
 
 .aboutme-wrap { overflow-y: auto; background: #f0eafa; }
@@ -1632,7 +1680,16 @@ body, html {
 }
 .aboutme-madeby strong { color: #7c4dff; }
 
+.aboutme-ai-box {
+  background: #f7f2ff;
+  border: 1px dashed #c9b8ef;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 6px rgba(100,60,200,0.08);
+}
 
+
+/* psst: makes icons bounce like they're way more excited to open than you are */
 /* ---- dock bounce on app open ---- */
 
 @keyframes dockBounce {
@@ -1644,6 +1701,7 @@ body, html {
 .dock-item.bouncing { animation: dockBounce 0.4s ease forwards; }
 
 
+/* psst: pretend to turn off a computer that was never really on */
 /* ---- shutdown overlay ---- */
 
 #shutdown-overlay {
@@ -1669,6 +1727,7 @@ body, html {
 #shutdown-overlay p  { font-size: 0.82rem; color: #6b5b95; }
 
 
+/* psst: instagram, but make it cats, and also make it legally distinct enough to not get sued */
 /* ---- pawgram reels - instagram clone vibes ---- */
 
 .ig-wrap {
@@ -1850,6 +1909,7 @@ body, html {
 .ig-nav-item.active img { border-color: #fff; }
 
 
+/* psst: an alarming number of hours went into letting you dress up a cat wallpaper */
 /* ---- wp3 customizer (candy sky variant picker) ---- */
 
 .wp3-customize-panel { margin-top: 5px; }
@@ -1911,6 +1971,7 @@ body, html {
 }
 
 
+/* psst: the part where we ask new visitors twenty questions like an overly friendly bouncer */
 /* ---- onboarding overlay (shipwright flow) ---- */
 
 .sw-overlay {
@@ -1995,6 +2056,7 @@ body, html {
 .sw-path-sub   { font-size: 0.64rem; font-weight: 600; color: #9e8ec0; line-height: 1.3; }
 
 
+/* psst: shines a light on stuff nobody asked to have pointed out */
 /* ---- tour spotlight ---- */
 
 #tour-overlay { position: fixed; inset: 0; z-index: 9400; pointer-events: none; }
@@ -2031,6 +2093,7 @@ body, html {
 .tour-tip-nav { display: flex; gap: 5px; }
 
 
+/* psst: a to-do list for reviewing a fake operating system. peak productivity */
 /* ---- checklist panel ---- */
 
 .cl-panel {
