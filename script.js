@@ -5,7 +5,7 @@
    There is no engine here. It's divs the whole
    way down. Turn back now, or grab a coffee and
    accept your fate. 🐾
-   */
+   */s
 
 /* ── STORAGE HELPERS ─────────────────────────── */
 // tiny wrapper around localStorage so the rest of the code doesn't have to
@@ -1115,7 +1115,7 @@ function paintSaveImg(){
 ══════════════════════════════════════════════════ */
 const termHist=[]; let tHI=-1;
 const TCMDS={
-  help:()=>`Available commands:\n  help      — show this\n  meow      — meow\n  ls        — list files\n  date      — current date\n  whoami    — identity\n  cat       — cat art\n  fortune   — cat wisdom\n  clear     — clear screen\n  echo [x]  — echo text\n  matrix    — cat matrix\n  joke      — cat joke\n  uname     — system info\n  uptime    — uptime`,
+  help:()=>`Available commands:\n  help      — show this\n  meow      — meow\n  ls        — list files\n  date      — current date\n  whoami    — identity\n  cat       — cat art\n  fortune   — cat wisdom\n  clear     — clear screen\n  echo [x]  — echo text\n  matrix    — cat matrix\n  joke      — cat joke\n  uname     — system info\n  uptime    — uptime\n  git       — version control (try: git status)`,
   meow:()=>['Meow!','MEOW!!','*purrs loudly*','mrrrow~','Meoooow...','MRROW!','*silent meow*'][Math.floor(Math.random()*7)],
   ls:()=>'drwxr-xr-x  paw-tures/\ndrwxr-xr-x  meow-sic/\ndrwxr-xr-x  docu-meows/\n-rw-r--r--  fish_list.txt\n-rw-r--r--  nap_schedule.cal\n-rw-r--r--  yarn_inventory.csv',
   date:()=>new Date().toString(),
@@ -1141,7 +1141,246 @@ const TCMDS={
   pwd:()=>'/home/meow',
   neofetch:()=>`        /\\_____/\\       meow@catos\n       /  o   o  \\      ----------\n      ( ==  ^  == )     OS: CatOS 2.0 Whiskers\n       )         (      Kernel: PurrLinux 6.9\n      (  (  )  )  )     Shell: catsh 2.0\n     (__(__)____)       Memory: 9 lives / 16 GB\n                        Uptime: ${Math.floor(performance.now()/60000)}m`,
   ls_la:()=>'total 48\ndrwxr-xr-x  meow meow  paw-tures/\ndrwxr-xr-x  meow meow  meow-sic/\n-rw-r--r--  meow meow  fish_list.txt\n-rw-r--r--  meow meow  nap_schedule.cal',
+  git:(args)=>gitCmd(args),
 };
+
+/* ── GIT ──────────────────────────────────────
+   a whole little pretend git repo living in a JS
+   object, because apparently a cat OS terminal
+   needed version control too */
+function ghash(len=40){
+  const c='0123456789abcdef'; let s=''; for(let i=0;i<len;i++) s+=c[Math.floor(Math.random()*16)];
+  return s;
+}
+function gnow(){ return new Date().toString().replace(/GMT.*/,'').trim()+' '+(new Date().getTimezoneOffset()<=0?'+':'-')+String(Math.abs(new Date().getTimezoneOffset())/60).padStart(2,'0')+'00'; }
+const GIT={
+  branch:'main',
+  branches:['main'],
+  user:{ name:'meow', email:'meow@catos.local' },
+  remotes:{ origin:'https://github.com/ajmaleee/meowos.git' },
+  staged:[],
+  modified:['script.js','style.css'],
+  untracked:['notes.txt','todo.md'],
+  stash:[],
+  pushedCount:1,
+  commits:[
+    { hash:ghash(), msg:'Initial commit — MeowOS boot sequence', date:gnow(), author:'meow <meow@catos.local>' }
+  ],
+};
+function gitStatusStr(){
+  const lines=[`On branch ${GIT.branch}`];
+  if(GIT.branch==='main'||GIT.branch==='master'){
+    lines.push(GIT.pushedCount===GIT.commits.length ? `Your branch is up to date with 'origin/${GIT.branch}'.` : `Your branch is ahead of 'origin/${GIT.branch}' by ${GIT.commits.length-GIT.pushedCount} commit${GIT.commits.length-GIT.pushedCount===1?'':'s'}.\n  (use "git push" to publish your local commits)`);
+  }
+  lines.push('');
+  if(GIT.staged.length){
+    lines.push('Changes to be committed:');
+    lines.push('  (use "git restore --staged <file>..." to unstage)');
+    GIT.staged.forEach(f=>lines.push(`\t${f.status||'modified'}:   ${f.name}`));
+    lines.push('');
+  }
+  if(GIT.modified.length){
+    lines.push('Changes not staged for commit:');
+    lines.push('  (use "git add <file>..." to update what will be committed)');
+    lines.push('  (use "git restore <file>..." to discard changes in working directory)');
+    GIT.modified.forEach(f=>lines.push(`\tmodified:   ${f}`));
+    lines.push('');
+  }
+  if(GIT.untracked.length){
+    lines.push('Untracked files:');
+    lines.push('  (use "git add <file>..." to include in what will be committed)');
+    GIT.untracked.forEach(f=>lines.push(`\t${f}`));
+    lines.push('');
+  }
+  if(!GIT.staged.length && !GIT.modified.length && !GIT.untracked.length){
+    lines.push('nothing to commit, working tree clean');
+  } else if(!GIT.staged.length){
+    lines.push('no changes added to commit (use "git add" and/or "git commit -a")');
+  }
+  return lines.join('\n').replace(/\n\n$/,'\n');
+}
+function gitCmd(args){
+  const sub=(args[0]||'').toLowerCase();
+  const rest=args.slice(1);
+  switch(sub){
+    case '':
+      return `usage: git [--version] [--help] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\n   init       Create an empty Git repository\n   status     Show the working tree status\n   add        Add file contents to the index\n   commit     Record changes to the repository\n   log        Show commit logs\n   branch     List, create, or delete branches\n   checkout   Switch branches\n   push       Update remote refs\n   pull       Fetch and integrate\n   diff       Show changes`;
+
+    case '--version': return 'git version 2.43.0';
+
+    case 'init':
+      { const was=GIT._init; GIT._init=true;
+        return (was?'Reinitialized existing':'Initialized empty')+' Git repository in /home/meow/.git/'; }
+
+    case 'status': return gitStatusStr();
+
+    case 'add': {
+      if(!rest.length) return 'Nothing specified, nothing added.\nhint: Maybe you wanted to say \'git add .\'?';
+      if(rest.includes('.')||rest.includes('-A')||rest.includes('--all')){
+        GIT.modified.forEach(f=>GIT.staged.push({name:f,status:'modified'}));
+        GIT.untracked.forEach(f=>GIT.staged.push({name:f,status:'new file'}));
+        GIT.modified=[]; GIT.untracked=[];
+        return '';
+      }
+      rest.forEach(f=>{
+        if(GIT.modified.includes(f)){ GIT.modified=GIT.modified.filter(x=>x!==f); GIT.staged.push({name:f,status:'modified'}); }
+        else if(GIT.untracked.includes(f)){ GIT.untracked=GIT.untracked.filter(x=>x!==f); GIT.staged.push({name:f,status:'new file'}); }
+        else if(!GIT.staged.find(s=>s.name===f)){ GIT.staged.push({name:f,status:'new file'}); }
+      });
+      return '';
+    }
+
+    case 'commit': {
+      const mi=rest.indexOf('-m');
+      const msg=mi!==-1 ? (rest[mi+1]||'') : null;
+      if(!msg) return `Aborting commit due to empty commit message.`;
+      if(!GIT.staged.length){
+        if(GIT.modified.length) return `On branch ${GIT.branch}\nChanges not staged for commit:\n\t${GIT.modified.map(f=>'modified:   '+f).join('\n\t')}\n\nno changes added to commit (use "git add" and/or "git commit -a")`;
+        return 'nothing to commit, working tree clean';
+      }
+      const hash=ghash(); const short=hash.slice(0,7);
+      GIT.commits.unshift({ hash, msg, date:gnow(), author:`${GIT.user.name} <${GIT.user.email}>` });
+      const files=GIT.staged.length;
+      const ins=Math.floor(Math.random()*40)+1, del=Math.floor(Math.random()*10);
+      GIT.staged=[];
+      return `[${GIT.branch} ${short}] ${msg}\n ${files} file${files===1?'':'s'} changed, ${ins} insertion${ins===1?'':'s'}(+)${del?`, ${del} deletion${del===1?'':'s'}(-)`:''}`;
+    }
+
+    case 'log': {
+      if(!GIT.commits.length) return `fatal: your current branch '${GIT.branch}' does not have any commits yet`;
+      if(rest.includes('--oneline')) return GIT.commits.map(c=>`${c.hash.slice(0,7)} ${c.msg}`).join('\n');
+      return GIT.commits.map((c,i)=>{
+        const refs = i===0 ? `  (HEAD -> ${GIT.branch}${GIT.pushedCount>0?`, origin/${GIT.branch}`:''})` : '';
+        return `commit ${c.hash}${refs}\nAuthor: ${c.author}\nDate:   ${c.date}\n\n    ${c.msg}`;
+      }).join('\n\n');
+    }
+
+    case 'branch': {
+      if(!rest.length){
+        return GIT.branches.map(b=>(b===GIT.branch?'* ':'  ')+b).join('\n');
+      }
+      if(rest[0]==='-a'){
+        return GIT.branches.map(b=>(b===GIT.branch?'* ':'  ')+b).join('\n')+
+          GIT.branches.map(b=>`\n  remotes/origin/${b}`).join('');
+      }
+      if(rest[0]==='-d'||rest[0]==='-D'){
+        const name=rest[1];
+        if(!GIT.branches.includes(name)) return `error: branch '${name}' not found.`;
+        if(name===GIT.branch) return `error: Cannot delete branch '${name}' checked out`;
+        GIT.branches=GIT.branches.filter(b=>b!==name);
+        return `Deleted branch ${name} (was ${ghash(7)}).`;
+      }
+      const name=rest[0];
+      if(GIT.branches.includes(name)) return `fatal: a branch named '${name}' already exists`;
+      GIT.branches.push(name);
+      return '';
+    }
+
+    case 'checkout': {
+      if(rest[0]==='-b'){
+        const name=rest[1];
+        if(!name) return `error: switch \`b' requires a value`;
+        if(GIT.branches.includes(name)) return `fatal: a branch named '${name}' already exists`;
+        GIT.branches.push(name); GIT.branch=name;
+        return `Switched to a new branch '${name}'`;
+      }
+      const name=rest[0];
+      if(!name) return `error: you must specify a branch`;
+      if(!GIT.branches.includes(name)) return `error: pathspec '${name}' did not match any file(s) known to git`;
+      GIT.branch=name;
+      return `Switched to branch '${name}'`;
+    }
+
+    case 'push': {
+      if(GIT.pushedCount>=GIT.commits.length) return 'Everything up-to-date';
+      const from=ghash(7), to=ghash(7);
+      const n=GIT.commits.length-GIT.pushedCount;
+      GIT.pushedCount=GIT.commits.length;
+      return `Enumerating objects: ${n*3}, done.\nCounting objects: 100% (${n*3}/${n*3}), done.\nDelta compression using up to 8 threads\nCompressing objects: 100% (${n*2}/${n*2}), done.\nWriting objects: 100% (${n*2}/${n*2}), ${(n*0.4).toFixed(2)} KiB | ${(n*0.4).toFixed(2)} MiB/s, done.\nTotal ${n*2} (delta ${n}), reused 0 (delta 0), pack-reused 0\nTo ${GIT.remotes.origin}\n   ${from}..${to}  ${GIT.branch} -> ${GIT.branch}`;
+    }
+
+    case 'pull':
+    case 'fetch': {
+      const r=`From ${GIT.remotes.origin.replace('https://github.com/','github.com:').replace(/\.git$/,'')}`;
+      if(sub==='fetch') return `${r}\n * branch            ${GIT.branch}     -> FETCH_HEAD`;
+      return `${r}\n * branch            ${GIT.branch}     -> FETCH_HEAD\nAlready up to date.`;
+    }
+
+    case 'diff': {
+      if(!GIT.modified.length) return '';
+      const f=GIT.modified[0];
+      return `diff --git a/${f} b/${f}\nindex ${ghash(7)}..${ghash(7)} 100644\n--- a/${f}\n+++ b/${f}\n@@ -12,7 +12,7 @@\n-  // old code lives here\n+  // new, slightly less cursed code lives here\n   const meow = true;`;
+    }
+
+    case 'remote': {
+      if(rest[0]==='-v') return Object.entries(GIT.remotes).map(([n,u])=>`${n}\t${u} (fetch)\n${n}\t${u} (push)`).join('\n');
+      return Object.keys(GIT.remotes).join('\n');
+    }
+
+    case 'clone': {
+      const url=rest[0]||'repo';
+      const name=url.split('/').pop().replace(/\.git$/,'')||'repo';
+      return `Cloning into '${name}'...\nremote: Enumerating objects: 142, done.\nremote: Counting objects: 100% (142/142), done.\nremote: Compressing objects: 100% (98/98), done.\nReceiving objects: 100% (142/142), 1.24 MiB | 3.10 MiB/s, done.\nResolving deltas: 100% (54/54), done.`;
+    }
+
+    case 'stash': {
+      if(rest[0]==='pop'){
+        if(!GIT.stash.length) return 'No stash entries found.';
+        const s=GIT.stash.pop();
+        GIT.modified.push(...s);
+        return `On branch ${GIT.branch}\nChanges not staged for commit:\n\t${s.map(f=>'modified:   '+f).join('\n\t')}\n\nDropped stash@{0}`;
+      }
+      if(rest[0]==='list'){
+        return GIT.stash.length ? GIT.stash.map((s,i)=>`stash@{${i}}: WIP on ${GIT.branch}: ${GIT.commits[0]?.hash.slice(0,7)} ${GIT.commits[0]?.msg}`).join('\n') : '';
+      }
+      if(!GIT.modified.length && !GIT.staged.length) return 'No local changes to save';
+      GIT.stash.push([...GIT.modified]);
+      GIT.modified=[]; GIT.staged=[];
+      return `Saved working directory and index state WIP on ${GIT.branch}: ${GIT.commits[0]?.hash.slice(0,7)} ${GIT.commits[0]?.msg}`;
+    }
+
+    case 'reset': {
+      if(rest.includes('--hard')){
+        GIT.staged=[]; GIT.modified=[];
+        return `HEAD is now at ${GIT.commits[0]?.hash.slice(0,7)} ${GIT.commits[0]?.msg}`;
+      }
+      GIT.modified.push(...GIT.staged.map(s=>s.name));
+      GIT.staged=[];
+      return '';
+    }
+
+    case 'config': {
+      if(rest[0]==='--get'&&rest[1]==='user.name') return GIT.user.name;
+      if(rest[0]==='--get'&&rest[1]==='user.email') return GIT.user.email;
+      if(rest[0]==='user.name'){ GIT.user.name=rest[1]||GIT.user.name; return ''; }
+      if(rest[0]==='user.email'){ GIT.user.email=rest[1]||GIT.user.email; return ''; }
+      return '';
+    }
+
+    case 'rm': {
+      const f=rest[0];
+      if(!f) return 'usage: git rm <file>';
+      GIT.modified=GIT.modified.filter(x=>x!==f); GIT.untracked=GIT.untracked.filter(x=>x!==f);
+      GIT.staged.push({name:f,status:'deleted'});
+      return `rm '${f}'`;
+    }
+
+    case 'mv': {
+      if(rest.length<2) return 'usage: git mv <source> <destination>';
+      return '';
+    }
+
+    case 'tag':
+      return '';
+
+    case 'help':
+      return `usage: git [--version] [--help] <command> [<args>]\n\nCommon commands: init, status, add, commit, log, branch, checkout, push, pull, diff, remote, clone, stash, reset, config`;
+
+    default:
+      return `git: '${sub}' is not a git command. See 'git --help'.`;
+  }
+}
+
 // spins up CatShell. type 'help' if you actually want help, unlike most terminals
 function initTerminal(){ tPrint('CatShell v2.0 🐱 — type "help"','info'); tPrint(''); }
 // works on my machine. that's the whole warranty
@@ -1151,13 +1390,23 @@ function tPrint(text,cls=''){
   out.appendChild(p); out.scrollTop=out.scrollHeight;
 }
 // listens to every keystroke like a very committed, very nosy roommate
+// splits a typed command into tokens, respecting "quoted strings" and 'single quotes'
+// so things like git commit -m "fix bug" don't fall apart
+function shSplit(str){
+  const re=/"([^"]*)"|'([^']*)'|(\S+)/g;
+  const out=[]; let m;
+  while((m=re.exec(str))){ out.push(m[1]!==undefined?m[1]:(m[2]!==undefined?m[2]:m[3])); }
+  return out;
+}
 function termKey(e){
   const input=document.getElementById('terminal-input'); if(!input) return;
   if(e.key==='Enter'){
     const val=input.value.trim(); if(!val) return;
     termHist.unshift(val); tHI=-1;
     tPrint('meow@catos:~$ '+val);
-    const [cmd,...args]=val.toLowerCase().split(' ');
+    const tokens=shSplit(val);
+    const cmd=(tokens[0]||'').toLowerCase();
+    const args=tokens.slice(1);
     const fn=TCMDS[cmd];
     const res=fn?fn(args):`bash: ${cmd}: command not found`;
     if(res) tPrint(res, fn?'':'err');
