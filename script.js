@@ -1,11 +1,11 @@
 /* 
    MeowOS 2.0 — script.js
    You have opened the hood of a fake operating
-   system built entirely out of divs and vibes.
+   system built entirely out of divs
    There is no engine here. It's divs the whole
    way down. Turn back now, or grab a coffee and
-   accept your fate. 🐾
-   */s
+   accept your fate. 
+  */
 
 /* ── STORAGE HELPERS ─────────────────────────── */
 // tiny wrapper around localStorage so the rest of the code doesn't have to
@@ -304,7 +304,7 @@ function startClock(){
 /* ── WALLPAPER ───────────────────────────────── */
 const WP_PRESETS = [
   { name:'Purple Dream', src:'wp1.jpg' },
-  { name:'Night Forest', src:'.jpg' },
+  { name:'Night Forest', src:'wp2.jpg' },
   { name:'Candy Sky',    src:'wp3.jpg', customizable:true },
   { name:'Cat Cafe',     src:'wp4.jpg' },
   { name:'Space Meow',   src:'wp5.jpg' },
@@ -334,7 +334,7 @@ const WP3_VARIANTS = [
 function loadWallpaper(){
   // wp1 ("Purple Dream") is always the default until the user picks something else.
   const saved = LS.get('catos-wallpaper', null);
-  applyWallpaper(saved || 'wp1.jpg');
+  applyWallpaper(saved || 'wp2.jpg');
 }
 // if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function applyWallpaper(src){
