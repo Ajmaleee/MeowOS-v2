@@ -1,11 +1,11 @@
-/* 
+/*
    MeowOS 2.0 — script.js
    You have opened the hood of a fake operating
    system built entirely out of divs
    There is no engine here. It's divs the whole
    way down. Turn back now, or grab a coffee and
    accept your fate. 
-  */
+    */
 
 /* ── STORAGE HELPERS ─────────────────────────── */
 // tiny wrapper around localStorage so the rest of the code doesn't have to
