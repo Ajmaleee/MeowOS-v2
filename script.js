@@ -334,7 +334,7 @@ const WP3_VARIANTS = [
 function loadWallpaper(){
   // wp1 ("Purple Dream") is always the default until the user picks something else.
   const saved = LS.get('catos-wallpaper', null);
-  applyWallpaper(saved || 'wp2.jpg');
+  applyWallpaper(saved || 'wp1.jpg');
 }
 // if this breaks, it's probably a skill issue (mine, not yours, don't worry)
 function applyWallpaper(src){
